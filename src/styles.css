@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@media (prefers-reduced-motion: no-preference) {
+  .winner-dialog[open] { animation: winner-pop 420ms ease-out both; }
+  .winner-dialog[open] .winner-name { animation: winner-pop 520ms 140ms both; }
+  .winner-confetti { animation: confetti-fall 2s ease-in both; }
+}
+
+@keyframes winner-pop {
+  0% { opacity: 0; transform: translateY(14px) scale(.84); }
+  72% { opacity: 1; transform: translateY(-2px) scale(1.035); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes confetti-fall {
+  from { opacity: 0; transform: translateY(-8px); }
+  12% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--drift), 24rem) rotate(320deg); }
+}
+
+@theme {
+  --font-sans: Inter, "Segoe UI", system-ui, sans-serif;
+  --color-ink: #302c39;
+  --color-paper: #faf9f6;
+}
+
+@layer base {
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  button:enabled { @apply cursor-pointer; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-violet-600; }
+}
+
+@layer components {
+  .field { @apply w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5; }
+  .tab { @apply flex-1 rounded-lg px-2 py-2 text-sm aria-pressed:bg-white aria-pressed:font-semibold aria-pressed:shadow-sm; }
+}
