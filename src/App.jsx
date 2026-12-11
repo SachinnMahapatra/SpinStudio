@@ -10,7 +10,7 @@ export default function App() {
   return <>
     <header className="border-b border-stone-200 bg-white">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-5 text-lg font-bold tracking-tight sm:px-10">
-        <span aria-hidden="true" className="grid size-9 place-items-center rounded-xl bg-ink text-xl text-orange-300">✦</span> Spin Studio
+        <span aria-hidden="true" className="grid size-9 place-items-center rounded-xl bg-ink text-xl text-orange-300">✦</span> WheelPop
       </div>
     </header>
     <main className="mx-auto max-w-6xl px-5 py-8 sm:px-10 lg:py-12">
